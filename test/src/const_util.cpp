@@ -40,6 +40,28 @@ TEST(ConstUtil, has_no_more_bits) {
     EXPECT_EQ(result4, true);
 }
 
+TEST(ConstUtil, required_int_t) {
+    constexpr static bool condition1 =
+        std::is_same_v<required_int_t<7>::type, uint8_t>;
+    constexpr static bool condition2 =
+        std::is_same_v<required_int_t<9>::type, uint16_t>;
+    constexpr static bool condition3 =
+        std::is_same_v<required_int_t<13>::type, uint16_t>;
+    constexpr static bool condition4 =
+        std::is_same_v<required_int_t<16>::type, uint16_t>;
+    constexpr static bool condition5 =
+        std::is_same_v<required_int_t<19>::type, uint32_t>;
+    constexpr static bool condition6 =
+        std::is_same_v<required_int_t<35>::type, uint64_t>;
+
+    EXPECT_TRUE(condition1);
+    EXPECT_TRUE(condition2);
+    EXPECT_TRUE(condition3);
+    EXPECT_TRUE(condition4);
+    EXPECT_TRUE(condition5);
+    EXPECT_TRUE(condition6);
+}
+
 TEST(ConstUtil, max_int_value) {
     EXPECT_EQ(std::numeric_limits<uint8_t>::max(), max_int_value<uint8_t>());
     EXPECT_EQ(std::numeric_limits<int8_t>::max(), max_int_value<int8_t>());

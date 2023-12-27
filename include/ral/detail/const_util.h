@@ -33,10 +33,52 @@ struct has_no_more_bits {
 
 /*
  *
+ * required_int_t
+ *
+ */
+
+
+template <uint8_t length, typename T = void>
+struct required_int_t {
+    static_assert(false, "No int type is able to handle the given length");
+};
+
+template <uint8_t length>
+struct required_int_t<
+    length, typename std::enable_if<(0 < length) && (length <= 8)>::type> {
+    using type = uint8_t;
+};
+
+template <uint8_t length>
+struct required_int_t<
+    length, typename std::enable_if<(8 < length) && (length <= 16)>::type> {
+    using type = uint16_t;
+};
+
+template <uint8_t length>
+struct required_int_t<
+    length, typename std::enable_if<(16 < length) && (length <= 32)>::type> {
+    using type = uint32_t;
+};
+
+template <uint8_t length>
+struct required_int_t<
+    length, typename std::enable_if<(32 < length) && (length <= 64)>::type> {
+    using type = uint64_t;
+};
+
+
+/*
+ *
  * Various
  *
  */
 
+
+template <uint8_t val_a, uint8_t val_b>
+struct enable_if_lt_t {
+    using type = typename std::enable_if < val_a<val_b>::type;
+};
 
 template <typename int_t>
 constexpr inline int_t abs(int_t val) {

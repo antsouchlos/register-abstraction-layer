@@ -10,41 +10,6 @@
 namespace ral {
 
 
-using uint_single_t = uint8_t;
-using uint_double_t = uint16_t;
-
-
-/*
- *
- * Metaprogramming utilities
- *
- */
-
-
-template <uint_single_t t_length>
-struct requires_double_int_t {
-    static_assert(t_length <= sizeof(uint_double_t) * 8,
-                  "Length too long even for double int type");
-
-    enum { value = (t_length > sizeof(uint_single_t) * 8) };
-};
-
-
-// TODO: Can the last template parameter be nameless?
-template <uint_single_t t_length, typename T = void>
-struct required_int_t {
-    using type = uint_single_t;
-};
-
-template <uint_single_t t_length>
-struct required_int_t<
-    t_length,
-    typename std::enable_if<requires_double_int_t<t_length>::value>::type> {
-
-    using type = uint_double_t;
-};
-
-
 /*
  *
  * class RegisterField
@@ -62,14 +27,15 @@ protected:
     constexpr static uint8_t start_bit = t_start_bit;
     constexpr static uint8_t length    = t_length;
 
-    using uint_t = typename required_int_t<t_length + t_start_bit>::type;
+    using uint_t =
+        typename ral_detail::required_int_t<t_length + t_start_bit>::type;
 
     static volatile uint_t* get_addr_ptr() {
         return reinterpret_cast<volatile uint_t*>(t_register::address);
     }
 
 public:
-    template <uint_double_t t_value>
+    template <uint_t t_value>
     static void write() {
         static_assert(ral_detail::has_no_more_bits<t_value, t_length>::value,
                       "More bits written to register value then it is long");
@@ -147,7 +113,7 @@ class RegisterFieldEnumConcat_impl {
         return (register_vals_t::length + ...);
     }
 
-    using uint_t = typename required_int_t<get_val_length()>::type;
+    using uint_t = typename ral_detail::required_int_t<get_val_length()>::type;
 
 public:
     template <enum_t t_value>
