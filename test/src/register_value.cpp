@@ -2,6 +2,7 @@
 #include <gtest/gtest.h>
 
 
+using namespace ral;
 using namespace ral::ral_detail;
 
 
