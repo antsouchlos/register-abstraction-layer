@@ -7,7 +7,7 @@
 #include "ral/detail/const_util.h"
 
 
-namespace ral::ral_detail {
+namespace ral {
 
 
 using uint_single_t = uint8_t;
@@ -71,7 +71,7 @@ protected:
 public:
     template <uint_double_t t_value>
     static void write() {
-        static_assert(has_no_more_bits<t_value, t_length>::value,
+        static_assert(ral_detail::has_no_more_bits<t_value, t_length>::value,
                       "More bits written to register value then it is long");
 
         write(static_cast<uint_t>(t_value));
@@ -79,7 +79,8 @@ public:
 
     static void write(uint_t value) {
         constexpr static uint_t mask = static_cast<uint_t>(
-            ~(get_bitmask_ones<uint_t, t_length>::value << t_start_bit));
+            ~(ral_detail::get_bitmask_ones<uint_t, t_length>::value
+              << t_start_bit));
 
         uint_t data = *get_addr_ptr();
         data        = data & mask;
@@ -90,7 +91,8 @@ public:
 
     static uint_t read() {
         constexpr uint_t mask = static_cast<uint_t>(
-            get_bitmask_ones<uint_t, t_length>::value << t_start_bit);
+            ral_detail::get_bitmask_ones<uint_t, t_length>::value
+            << t_start_bit);
 
         uint_t data = *get_addr_ptr();
         data        = (data & mask) >> t_start_bit;
@@ -150,7 +152,7 @@ class RegisterValueEnumConcat_impl {
 public:
     template <enum_t t_value>
     static void write() {
-        static_assert(has_no_more_bits<static_cast<uint_t>(t_value),
+        static_assert(ral_detail::has_no_more_bits<static_cast<uint_t>(t_value),
                                        get_val_length()>::value,
                       "More bits written to register value then it is long");
 
@@ -202,4 +204,4 @@ using RegisterValueEnumConcat = RegisterValueEnumConcat_impl<
     register_vals_t...>;
 
 
-} // namespace ral::ral_detail
+} // namespace ral
