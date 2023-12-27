@@ -44,7 +44,7 @@ public:
     }
 
     static void write(uint_t value) {
-        constexpr static uint_t mask = static_cast<uint_t>(
+        constexpr static auto mask = static_cast<uint_t>(
             ~(ral_detail::get_bitmask_ones<uint_t, t_length>::value
               << t_start_bit));
 
@@ -56,7 +56,7 @@ public:
     }
 
     static uint_t read() {
-        constexpr uint_t mask = static_cast<uint_t>(
+        constexpr auto mask = static_cast<uint_t>(
             ral_detail::get_bitmask_ones<uint_t, t_length>::value
             << t_start_bit);
 
@@ -126,7 +126,7 @@ public:
     }
 
     static void write(enum_t value) {
-        uint_t int_value = static_cast<uint_t>(value);
+        auto int_value = static_cast<uint_t>(value);
 
         (write_val<register_vals_t>(int_value), ...);
     }
