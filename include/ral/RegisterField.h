@@ -1,7 +1,7 @@
 #pragma once
 
 
-#include <stdint.h>
+#include <cstdint>
 #include <type_traits>
 
 #include "ral/detail/const_util.h"

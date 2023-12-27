@@ -1,7 +1,7 @@
 #pragma once
 
 
-#include <stdio.h>
+#include <cstdint>
 
 #include "ral/RegisterField.h"
 
