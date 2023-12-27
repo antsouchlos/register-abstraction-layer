@@ -47,16 +47,16 @@ struct required_int_t<
 
 /*
  *
- * class RegisterValue
+ * class RegisterField
  *
  */
 
 
 template <typename t_register, uint8_t t_start_bit, uint8_t t_length>
-class RegisterValue {
+class RegisterField {
 
     template <typename enum_t, class, typename... register_vals_t>
-    friend class RegisterValueEnumConcat_impl;
+    friend class RegisterFieldEnumConcat_impl;
 
 protected:
     constexpr static uint8_t start_bit = t_start_bit;
@@ -104,16 +104,16 @@ public:
 
 /*
  *
- * class RegisterValueEnum
+ * class RegisterFieldEnum
  *
  */
 
 
 template <typename t_register, uint8_t t_start_bit, uint8_t t_length,
           typename enum_t>
-class RegisterValueEnum : RegisterValue<t_register, t_start_bit, t_length> {
+class RegisterFieldEnum : RegisterField<t_register, t_start_bit, t_length> {
 
-    using base = RegisterValue<t_register, t_start_bit, t_length>;
+    using base = RegisterField<t_register, t_start_bit, t_length>;
 
 public:
     static void write(enum_t value) {
@@ -128,7 +128,7 @@ public:
 
 /*
  *
- * class RegisterValueEnumConcat
+ * class RegisterFieldEnumConcat
  *
  */
 
@@ -137,12 +137,12 @@ template <typename T>
 struct is_reg_val : std::false_type {};
 
 template <typename t_register, uint8_t t_start_bit, uint8_t t_length>
-struct is_reg_val<RegisterValue<t_register, t_start_bit, t_length>>
+struct is_reg_val<RegisterField<t_register, t_start_bit, t_length>>
     : std::true_type {};
 
 
 template <typename enum_t, class, typename... register_vals_t>
-class RegisterValueEnumConcat_impl {
+class RegisterFieldEnumConcat_impl {
     constexpr static uintmax_t get_val_length() {
         return (register_vals_t::length + ...);
     }
@@ -153,7 +153,7 @@ public:
     template <enum_t t_value>
     static void write() {
         static_assert(ral_detail::has_no_more_bits<static_cast<uint_t>(t_value),
-                                       get_val_length()>::value,
+                                                   get_val_length()>::value,
                       "More bits written to register value then it is long");
 
         write(t_value);
@@ -197,7 +197,7 @@ private:
 
 
 template <typename enum_t, typename... register_vals_t>
-using RegisterValueEnumConcat = RegisterValueEnumConcat_impl<
+using RegisterFieldEnumConcat = RegisterFieldEnumConcat_impl<
     enum_t,
     typename std::enable_if<((is_reg_val<register_vals_t>::value) &&
                              ...)>::type,

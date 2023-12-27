@@ -9,5 +9,5 @@ endif (NOT CMAKE_BUILD_TYPE)
 
 include_directories(../include)
 
-add_executable(RegisterValue RegisterValue/main.cpp)
+add_executable(RegisterField RegisterField/main.cpp)
 

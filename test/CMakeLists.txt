@@ -41,6 +41,6 @@ macro(package_add_test TESTNAME)
     set_target_properties(${TESTNAME} PROPERTIES FOLDER tests)
 endmacro()
 
-package_add_test(RegisterValue src/register_value.cpp)
-package_add_test(RegisterValueEnumConcat src/register_value_enum_concat.cpp)
+package_add_test(RegisterField src/register_field.cpp)
+package_add_test(RegisterFieldEnumConcat src/register_field_enum_concat.cpp)
 package_add_test(ConstUtil src/const_util.cpp)

@@ -1,4 +1,4 @@
-#include "ral/RegisterValue.h"
+#include "ral/RegisterField.h"
 #include <gtest/gtest.h>
 
 
@@ -23,18 +23,18 @@ uint8_t REG3_buffer[2] = {0};
 struct register_set {
     struct REG1 {
         static std::size_t address;
-        using VAL1 = RegisterValue<REG1, 0, 8>;
+        using VAL1 = RegisterField<REG1, 0, 8>;
     };
 
     struct REG2 {
         static std::size_t address;
-        using VAL1 = RegisterValue<REG2, 0, 4>;
-        using VAL2 = RegisterValue<REG2, 4, 4>;
+        using VAL1 = RegisterField<REG2, 0, 4>;
+        using VAL2 = RegisterField<REG2, 4, 4>;
     };
 
     struct REG3 {
         static std::size_t address;
-        using VAL1 = RegisterValue<REG3, 0, 16>;
+        using VAL1 = RegisterField<REG3, 0, 16>;
     };
 };
 
@@ -53,7 +53,7 @@ std::size_t register_set::REG3::address =
  */
 
 
-TEST(RegisterValue, write_basic) {
+TEST(RegisterField, write_basic) {
     constexpr uint8_t  val1 = 0b01010101u;
     constexpr uint8_t  val2 = 0b1101u;
     constexpr uint8_t  val3 = 0b0111u;
@@ -78,7 +78,7 @@ TEST(RegisterValue, write_basic) {
     EXPECT_EQ(reg_value, val4);
 }
 
-TEST(RegisterValue, write_no_overflow) {
+TEST(RegisterField, write_no_overflow) {
     constexpr uint8_t val1 = 0b01010101u;
     constexpr uint8_t val2 = 0b1101u;
     constexpr uint8_t val3 = 0b0111u;
@@ -101,7 +101,7 @@ TEST(RegisterValue, write_no_overflow) {
     EXPECT_EQ(REG3_buffer[1], 0);
 }
 
-TEST(RegisterValue, read_basic) {
+TEST(RegisterField, read_basic) {
     *(reinterpret_cast<uint16_t*>(REG1_buffer)) = 0b001100'11110000u;
     EXPECT_EQ(REG1_buffer[0], register_set::REG1::VAL1::read());
 

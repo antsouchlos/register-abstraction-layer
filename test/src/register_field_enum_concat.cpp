@@ -1,4 +1,4 @@
-#include "ral/RegisterValue.h"
+#include "ral/RegisterField.h"
 #include <gtest/gtest.h>
 
 
@@ -23,21 +23,21 @@ uint8_t REG3_buffer[2] = {0};
 struct register_set {
     struct REG1 {
         static std::size_t address;
-        using VAL1 = RegisterValue<REG1, 0, 8>;
-        using VAL2 = RegisterValue<REG1, 8, 4>;
+        using VAL1 = RegisterField<REG1, 0, 8>;
+        using VAL2 = RegisterField<REG1, 8, 4>;
     };
 
     struct REG2 {
         static std::size_t address;
-        using VAL1 = RegisterValue<REG2, 0, 4>;
-        using VAL2 = RegisterValue<REG2, 4, 3>;
+        using VAL1 = RegisterField<REG2, 0, 4>;
+        using VAL2 = RegisterField<REG2, 4, 3>;
     };
 
     struct REG3 {
         static std::size_t address;
-        using VAL1 = RegisterValue<REG3, 0, 2>;
-        using VAL2 = RegisterValue<REG3, 2, 9>;
-        using VAL3 = RegisterValue<REG3, 11, 5>;
+        using VAL1 = RegisterField<REG3, 0, 2>;
+        using VAL2 = RegisterField<REG3, 2, 9>;
+        using VAL3 = RegisterField<REG3, 11, 5>;
     };
 
     enum class ConcatValue {
@@ -51,14 +51,14 @@ struct register_set {
 
     // clang-format off
 
-    using CONCAT_VAL1 = RegisterValueEnumConcat<ConcatValue, REG1::VAL1,
+    using CONCAT_VAL1 = RegisterFieldEnumConcat<ConcatValue, REG1::VAL1,
                                                              REG2::VAL2,
                                                              REG3::VAL3>;
 
-    using CONCAT_VAL2 = RegisterValueEnumConcat<ConcatValue, REG3::VAL1,
+    using CONCAT_VAL2 = RegisterFieldEnumConcat<ConcatValue, REG3::VAL1,
                                                              REG3::VAL2>;
 
-    using CONCAT_VAL3 = RegisterValueEnumConcat<ConcatValue, REG3::VAL1,
+    using CONCAT_VAL3 = RegisterFieldEnumConcat<ConcatValue, REG3::VAL1,
                                                              REG1::VAL2>;
     // clang-format on
 };
@@ -78,7 +78,7 @@ std::size_t register_set::REG3::address =
  */
 
 
-TEST(RegisterValueEnumConcat, write_basic) {
+TEST(RegisterFieldEnumConcat, write_basic) {
     for (auto& elem : REG1_buffer)
         elem = 0;
     for (auto& elem : REG2_buffer)
@@ -127,7 +127,7 @@ TEST(RegisterValueEnumConcat, write_basic) {
               ((D_v >> 2) & get_bitmask_ones<uint8_t, 4>::value));
 }
 
-TEST(RegisterValueEnumConcat, write_no_overflow) {
+TEST(RegisterFieldEnumConcat, write_no_overflow) {
     for (auto& elem : REG1_buffer)
         elem = 0b00000000u;
     for (auto& elem : REG2_buffer)
@@ -161,7 +161,7 @@ TEST(RegisterValueEnumConcat, write_no_overflow) {
     EXPECT_EQ(REG1_buffer[1] >> 4, 0);
 }
 
-TEST(RegisterValueEnumConcat, read_basic) {
+TEST(RegisterFieldEnumConcat, read_basic) {
     *(reinterpret_cast<uint16_t*>(REG1_buffer)) = 0b00000000'11111111u;
     *(reinterpret_cast<uint16_t*>(REG2_buffer)) = 0b00000000'01110000u;
     *(reinterpret_cast<uint16_t*>(REG3_buffer)) = 0b11111000'00000000u;
