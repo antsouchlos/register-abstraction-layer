@@ -38,10 +38,12 @@ struct has_no_more_bits {
  */
 
 
+// template <uint8_t length, typename T = void>
+// struct required_int_t {
+//     static_assert(false, "No int type is able to handle the given length");
+// };
 template <uint8_t length, typename T = void>
-struct required_int_t {
-    static_assert(false, "No int type is able to handle the given length");
-};
+struct required_int_t;
 
 template <uint8_t length>
 struct required_int_t<
