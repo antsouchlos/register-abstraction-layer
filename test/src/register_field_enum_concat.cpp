@@ -9,11 +9,11 @@ using namespace ral::ral_detail;
 namespace {
 
 
-/*
- *
- * Emulate the hardware registers with simple buffers
- *
- */
+//
+//
+// Emulate the hardware registers with simple buffers
+//
+//
 
 
 uint8_t REG1_buffer[2] = {0};
@@ -71,11 +71,11 @@ std::size_t register_set::REG3::address =
     reinterpret_cast<std::size_t>(&REG3_buffer);
 
 
-/*
- *
- * Actual tests
- *
- */
+//
+//
+// Actual tests
+//
+//
 
 
 TEST(RegisterFieldEnumConcat, write_basic) {

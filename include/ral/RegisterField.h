@@ -10,11 +10,31 @@
 namespace ral {
 
 
-/*
- *
- * class RegisterField
- *
- */
+//
+//
+// class RegisterBase
+//
+//
+
+
+template <typename reg_t, typename raw_access_t>
+class RegisterBase {
+public:
+    static void write(raw_access_t value) {
+        *reinterpret_cast<volatile raw_access_t*>(reg_t::address) = value;
+    }
+
+    static raw_access_t read() {
+        return *reinterpret_cast<volatile raw_access_t*>(reg_t::address);
+    }
+};
+
+
+//
+//
+// class RegisterField
+//
+//
 
 
 template <typename t_register, uint8_t t_start_bit, uint8_t t_length>
@@ -68,11 +88,11 @@ public:
 };
 
 
-/*
- *
- * class RegisterFieldEnum
- *
- */
+//
+//
+// class RegisterFieldEnum
+//
+//
 
 
 template <typename t_register, uint8_t t_start_bit, uint8_t t_length,
@@ -92,11 +112,11 @@ public:
 };
 
 
-/*
- *
- * class RegisterFieldEnumConcat
- *
- */
+//
+//
+// class RegisterFieldEnumConcat
+//
+//
 
 
 template <typename T>
